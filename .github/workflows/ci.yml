@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test & Validate Suite
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate (node --test and SKILL.md check)
+        run: npm run validate
+
+      - name: Check SKILL.md frontmatter and Markdown links
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const skill = fs.readFileSync("SKILL.md", "utf8");
+            const fm = skill.match(/^---\n([\s\S]*?)\n---/);
+            if (!fm) throw new Error("Missing frontmatter in SKILL.md");
+            const desc = (fm[1].match(/^description:\s*(?:>\s*\n([\s\S]*)|(.+))$/m)?.[1] || fm[1].match(/^description:\s*(.+)$/m)?.[1] || "").replace(/\s+/g, " ").trim();
+            if (!desc || desc.length > 1024) throw new Error("Invalid SKILL.md description length: " + desc.length);
+            for (const f of ["README.md", "SKILL.md", "AXI_CATALOG_ENTRY.md"]) {
+              const raw = fs.readFileSync(f, "utf8").replace(/```[\s\S]*?```/g, "");
+              const re = /\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+              let m;
+              while ((m = re.exec(raw)) !== null) {
+                const t = m[1];
+                if (/^(https?:|mailto:|file:|#|<)/i.test(t)) continue;
+                const rel = t.split("#")[0];
+                if (rel && !fs.existsSync(path.resolve(path.dirname(f), rel))) {
+                  throw new Error("Broken link in " + f + ": " + t);
+                }
+              }
+            }
+            console.log("Frontmatter & Markdown links OK");
+          '

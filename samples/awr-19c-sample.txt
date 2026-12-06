@@ -1,0 +1,99 @@
+WORKLOAD REPOSITORY report for
+
+DB Name         DB Id    Instance     Inst Num  Startup Time   Release     RAC
+------------ ----------- ------------ -------- --------------- ----------- ---
+TELCODB       1829384721 TELCODB1            1 20-Aug-26 00:00 19.18.0.0.0 YES
+
+Host Name        Platform                         CPUs Cores Sockets Memory(GB)
+---------------- -------------------------------- ---- ----- ------- ----------
+exadb01.telco.tr Linux x86 64-bit                   96    48       2     768.00
+
+              Snap Id      Snap Time      Sessions Curs/Sess
+            --------- ------------------- -------- ---------
+Begin Snap:     42001 24-Aug-26 02:00:00       420       3.2
+  End Snap:     42002 24-Aug-26 03:00:00       450       3.5
+   Elapsed:               60.00 (mins)
+   DB Time:              240.50 (mins)
+
+Load Profile                    Per Second   Per Transaction  Per Exec  Per Call
+~~~~~~~~~~~~~~~            ---------------   --------------- --------- ---------
+             DB Time(s):               4.0               0.8      0.01      0.00
+              DB CPU(s):               2.5               0.5      0.00      0.00
+      Redo size (bytes):       4,520,110.0         892,100.0
+  Logical read (blocks):         285,400.0          56,400.0
+          Block changes:          42,100.0           8,320.0
+ Physical read (blocks):          34,200.0           6,750.0
+Physical write (blocks):           8,900.0           1,750.0
+             User calls:          12,400.0           2,450.0
+                 Parses:           3,200.0             630.0
+            Hard parses:              12.4               2.4
+           W/O Enq mask:               0.0               0.0
+                 Logons:               4.2               0.8
+               Executions:          18,500.0           3,650.0
+              Rollbacks:               1.2               0.2
+           Transactions:           5,060.0
+
+Top 10 Foreground Events by Total Wait Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                      Avg
+                                                          Total Wait  wait   % DB
+Event                                  Waits      Time (s)     (ms)   time Wait Class
+------------------------------ ------------- ------------- -------- ------ ----------
+cell smart table scan                850,420         3,840     4.52   26.6 User I/O
+DB CPU                                               3,600            25.0
+gc cr block 2-way                    420,150         1,512     3.60   10.5 Cluster
+log file sync                        180,300         1,262     7.00    8.7 Commit
+gc buffer busy acquire                95,400           954    10.00    6.6 Cluster
+gc current block 2-way               110,200           661     6.00    4.6 Cluster
+cell multiblock physical read         45,100           405     9.00    2.8 User I/O
+PX Deq Credit: send blkd               32,400           388    12.00    2.7 Other
+log file parallel write               120,400           361     3.00    2.5 System I/O
+direct path read                      18,200           145     8.00    1.0 User I/O
+
+Host CPU
+~~~~~~~~
+    Load Average
+----------------
+Begin        End       %User     %System        %WIO       %Idle
+----- ---------- ----------- ----------- ----------- -----------
+ 4.20       6.80        42.5        12.3         1.2        44.0
+
+Instance CPU
+~~~~~~~~~~~~
+% of total CPU for Instance: 35.2
+% of busy CPU for Instance: 64.2
+%DB time in DB CPU: 25.0
+
+Global Cache Load Profile
+~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                 Per Second       Per Tx
+                                            --------------- ------------
+Global Cache (CR) blocks received:                 14,250.0          2.8
+Global Cache (Current) blocks received:             4,450.0          0.9
+Global Cache (CR) blocks served:                   14,180.0          2.8
+Global Cache (Current) blocks served:               4,400.0          0.9
+GCS/GES blocks lost:                                    0.0          0.0
+Cluster Interconnect traffic (MB):                    185.0
+
+Global Cache Efficiency Indicators
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Avg cr block receive time (ms):                        1.80
+Avg current block receive time (ms):                   2.10
+
+Exadata Storage Server Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cell Physical IO bytes:                                            512.0 GB
+Cell Physical IO bytes eligible for smart IO:                       35.86 GB
+Cell Physical IO interconnect bytes returned by smart scan:          4.49 GB
+Cell Physical IO bytes saved by storage index:                      11.36 GB
+Cell Flash Cache read hits %:                                       92.4 %
+Cell Smart Flash Log sync wait (ms):                                0.42 ms
+
+SQL ordered by Elapsed Time
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        Elapsed                  Elapsed Time
+       Time (s)    Executions        per Exec (s)  %Total  %CPU    %IO    SQL Id        SQL Module
+--------------- ------------- ------------------- ------- ----- ------ ------------- ------------------------------
+        3,842.1         1,200                3.20    26.6  14.2   82.0 9a7bc4xyz101  BILLING_BATCH
+        2,150.4        24,000                0.09    14.9  32.1   65.0 8x2df4abc202  RATING_ENGINE
+        1,450.2           450                3.22    10.1   8.5   90.0 3m9gh7tel303  MEDIATION_INGEST

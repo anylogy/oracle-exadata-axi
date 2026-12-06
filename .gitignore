@@ -1,0 +1,29 @@
+# --- secrets / connection stores - NEVER commit ---
+.dbtools/
+**/wallet/
+*.sso
+*.p12
+*.jks
+*.ora.local
+.env
+
+# --- runtime logs / state ---
+*.log
+logs/
+
+# --- node ---
+node_modules/
+*.tgz
+
+# --- os / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- local agent workspace & private docs (not shared) ---
+.agents/
+AGENTS.md
+docs/
+CLAUDE.md

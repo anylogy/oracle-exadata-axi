@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AWR Report for FREE23AI (2918230192)</title>
+<style type="text/css">
+body {font:bold 10pt Arial,Helvetica,Geneva,sans-serif;color:#000000; background:#ffffff;}
+table.awrc {background:#ffffff; border:1px solid #c0c0c0; border-collapse:collapse;}
+th.awrbg {background:#cccc99; color:#336699; font-weight:bold; text-align:left;}
+td.awrc {background:#ffffff; border:1px solid #c0c0c0; padding:2px;}
+td.awrn {background:#ffffff; border:1px solid #c0c0c0; padding:2px; text-align:right;}
+</style>
+</head>
+<body>
+<h1>WORKLOAD REPOSITORY report for FREE23AI</h1>
+<table class="awrc" summary="This table displays database summary information">
+<tr><th class="awrbg">DB Name</th><th class="awrbg">DB Id</th><th class="awrbg">Instance</th><th class="awrbg">Inst Num</th><th class="awrbg">Startup Time</th><th class="awrbg">Release</th><th class="awrbg">RAC</th></tr>
+<tr><td class="awrc">FREE23AI</td><td class="awrn">2918230192</td><td class="awrc">FREE1</td><td class="awrn">1</td><td class="awrc">15-Aug-26 10:00</td><td class="awrc">23.4.0.0.0</td><td class="awrc">YES</td></tr>
+</table>
+
+<br/>
+<table class="awrc" summary="This table displays snapshot information">
+<tr><th class="awrbg"></th><th class="awrbg">Snap Id</th><th class="awrbg">Snap Time</th><th class="awrbg">Sessions</th><th class="awrbg">Curs/Sess</th></tr>
+<tr><td class="awrc">Begin Snap:</td><td class="awrn">10200</td><td class="awrc">24-Aug-26 08:00:00</td><td class="awrn">510</td><td class="awrn">4.1</td></tr>
+<tr><td class="awrc">End Snap:</td><td class="awrn">10201</td><td class="awrc">24-Aug-26 09:00:00</td><td class="awrn">540</td><td class="awrn">4.3</td></tr>
+<tr><td class="awrc">Elapsed:</td><td class="awrn" colspan="4">60.00 (mins)</td></tr>
+<tr><td class="awrc">DB Time:</td><td class="awrn" colspan="4">310.20 (mins)</td></tr>
+</table>
+
+<h3>Load Profile</h3>
+<table class="awrc" summary="This table displays load profile">
+<tr><th class="awrbg"></th><th class="awrbg">Per Second</th><th class="awrbg">Per Transaction</th><th class="awrbg">Per Exec</th><th class="awrbg">Per Call</th></tr>
+<tr><td class="awrc">DB Time(s):</td><td class="awrn">5.2</td><td class="awrn">0.6</td><td class="awrn">0.00</td><td class="awrn">0.00</td></tr>
+<tr><td class="awrc">DB CPU(s):</td><td class="awrn">3.8</td><td class="awrn">0.4</td><td class="awrn">0.00</td><td class="awrn">0.00</td></tr>
+<tr><td class="awrc">Redo size (bytes):</td><td class="awrn">6,120,400.0</td><td class="awrn">710,200.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Logical read (blocks):</td><td class="awrn">410,200.0</td><td class="awrn">47,600.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Block changes:</td><td class="awrn">58,400.0</td><td class="awrn">6,780.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Physical read (blocks):</td><td class="awrn">48,900.0</td><td class="awrn">5,680.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Physical write (blocks):</td><td class="awrn">12,400.0</td><td class="awrn">1,440.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">User calls:</td><td class="awrn">18,900.0</td><td class="awrn">2,190.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Parses:</td><td class="awrn">4,100.0</td><td class="awrn">476.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Hard parses:</td><td class="awrn">8.2</td><td class="awrn">1.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Executes:</td><td class="awrn">26,400.0</td><td class="awrn">3,060.0</td><td class="awrn"></td><td class="awrn"></td></tr>
+<tr><td class="awrc">Transactions:</td><td class="awrn">8,610.0</td><td class="awrn"></td><td class="awrn"></td><td class="awrn"></td></tr>
+</table>
+
+<h3>Top 10 Foreground Events by Total Wait Time</h3>
+<table class="awrc" summary="This table displays Top 10 Foreground Events by Total Wait Time">
+<tr><th class="awrbg">Event</th><th class="awrbg">Waits</th><th class="awrbg">Total Wait Time (sec)</th><th class="awrbg">Avg Wait</th><th class="awrbg">% DB time</th><th class="awrbg">Wait Class</th></tr>
+<tr><td class="awrc">DB CPU</td><td class="awrn"></td><td class="awrn">5,420</td><td class="awrn"></td><td class="awrn">29.1</td><td class="awrc">DB CPU</td></tr>
+<tr><td class="awrc">cell smart table scan</td><td class="awrn">1,240,000</td><td class="awrn">4,860</td><td class="awrn">3.92ms</td><td class="awrn">26.1</td><td class="awrc">User I/O</td></tr>
+<tr><td class="awrc">gc cr block 2-way</td><td class="awrn">580,200</td><td class="awrn">1,450</td><td class="awrn">2.50ms</td><td class="awrn">7.8</td><td class="awrc">Cluster</td></tr>
+<tr><td class="awrc">log file sync</td><td class="awrn">240,100</td><td class="awrn">1,200</td><td class="awrn">5.00ms</td><td class="awrn">6.4</td><td class="awrc">Commit</td></tr>
+<tr><td class="awrc">gc current block 2-way</td><td class="awrn">180,400</td><td class="awrn">720</td><td class="awrn">4.00ms</td><td class="awrn">3.9</td><td class="awrc">Cluster</td></tr>
+<tr><td class="awrc">gc buffer busy acquire</td><td class="awrn">82,100</td><td class="awrn">656</td><td class="awrn">8.00ms</td><td class="awrn">3.5</td><td class="awrc">Cluster</td></tr>
+<tr><td class="awrc">cell multiblock physical read</td><td class="awrn">38,000</td><td class="awrn">342</td><td class="awrn">9.00ms</td><td class="awrn">1.8</td><td class="awrc">User I/O</td></tr>
+<tr><td class="awrc">PX Deq Credit: send blkd</td><td class="awrn">28,500</td><td class="awrn">285</td><td class="awrn">10.00ms</td><td class="awrn">1.5</td><td class="awrc">Other</td></tr>
+<tr><td class="awrc">log file parallel write</td><td class="awrn">190,200</td><td class="awrn">228</td><td class="awrn">1.20ms</td><td class="awrn">1.2</td><td class="awrc">System I/O</td></tr>
+<tr><td class="awrc">direct path read</td><td class="awrn">14,100</td><td class="awrn">98</td><td class="awrn">7.00ms</td><td class="awrn">0.5</td><td class="awrc">User I/O</td></tr>
+</table>
+
+<h3>Host CPU</h3>
+<table class="awrc" summary="This table displays Host CPU">
+<tr><th class="awrbg">%User</th><th class="awrbg">%System</th><th class="awrbg">%WIO</th><th class="awrbg">%Idle</th></tr>
+<tr><td class="awrn">55.20</td><td class="awrn">14.80</td><td class="awrn">0.80</td><td class="awrn">29.20</td></tr>
+</table>
+
+<h3>Global Cache Load Profile</h3>
+<table class="awrc" summary="This table displays Global Cache Load Profile">
+<tr><th class="awrbg">Metric</th><th class="awrbg">Per Second</th><th class="awrbg">Per Tx</th></tr>
+<tr><td class="awrc">Global Cache (CR) blocks received:</td><td class="awrn">21,400.0</td><td class="awrn">2.5</td></tr>
+<tr><td class="awrc">Global Cache (Current) blocks received:</td><td class="awrn">6,200.0</td><td class="awrn">0.7</td></tr>
+<tr><td class="awrc">Global Cache (CR) blocks served:</td><td class="awrn">21,300.0</td><td class="awrn">2.5</td></tr>
+<tr><td class="awrc">Global Cache (Current) blocks served:</td><td class="awrn">6,150.0</td><td class="awrn">0.7</td></tr>
+<tr><td class="awrc">GCS/GES blocks lost:</td><td class="awrn">0.0</td><td class="awrn">0.0</td></tr>
+<tr><td class="awrc">Cluster Interconnect traffic (MB):</td><td class="awrn">280.0</td><td class="awrn"></td></tr>
+<tr><td class="awrc">Avg cr block receive time (ms):</td><td class="awrn">1.40</td><td class="awrn"></td></tr>
+<tr><td class="awrc">Avg current block receive time (ms):</td><td class="awrn">1.60</td><td class="awrn"></td></tr>
+</table>
+
+<h3>Exadata Storage Server Summary</h3>
+<table class="awrc" summary="This table displays Exadata Storage Server Summary">
+<tr><th class="awrbg">Statistic</th><th class="awrbg">Value</th></tr>
+<tr><td class="awrc">Cell Physical IO bytes:</td><td class="awrc">820.0 GB</td></tr>
+<tr><td class="awrc">Cell Physical IO bytes eligible for smart IO:</td><td class="awrc">60.35 GB</td></tr>
+<tr><td class="awrc">Cell Physical IO interconnect bytes returned by smart scan:</td><td class="awrc">5.70 GB</td></tr>
+<tr><td class="awrc">Cell Physical IO bytes saved by storage index:</td><td class="awrc">26.45 GB</td></tr>
+<tr><td class="awrc">Cell Flash Cache read hits %:</td><td class="awrc">95.8 %</td></tr>
+<tr><td class="awrc">Cell Smart Flash Log sync wait (ms):</td><td class="awrc">0.31 ms</td></tr>
+</table>
+
+<h3>SQL ordered by Elapsed Time</h3>
+<table class="awrc" summary="This table displays SQL ordered by Elapsed Time">
+<tr><th class="awrbg">Elapsed Time (s)</th><th class="awrbg">Executions</th><th class="awrbg">Elapsed Time per Exec (s)</th><th class="awrbg">%Total</th><th class="awrbg">%CPU</th><th class="awrbg">%IO</th><th class="awrbg">SQL Id</th><th class="awrbg">SQL Module</th></tr>
+<tr><td class="awrn">5,120.4</td><td class="awrn">2,400</td><td class="awrn">2.13</td><td class="awrn">27.5</td><td class="awrn">18.5</td><td class="awrn">75.0</td><td class="awrc">7x3kl8abc101</td><td class="awrc">AI_VECTOR_SEARCH</td></tr>
+<tr><td class="awrn">3,240.1</td><td class="awrn">45,000</td><td class="awrn">0.07</td><td class="awrn">17.4</td><td class="awrn">41.2</td><td class="awrn">55.0</td><td class="awrc">4b8nm2cdr202</td><td class="awrc">FAST_CDR_INGEST</td></tr>
+</table>
+
+</body>
+</html>

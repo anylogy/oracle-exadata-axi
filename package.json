@@ -1,0 +1,53 @@
+{
+  "name": "oracle-exadata-axi",
+  "version": "0.1.0",
+  "description": "Agent-facing Oracle Exadata 19c RAC performance tuning and diagnostic intelligence AXI for safe token-efficient CLI workflows.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anylogy/oracle-exadata-axi.git"
+  },
+  "homepage": "https://github.com/anylogy/oracle-exadata-axi#readme",
+  "bugs": {
+    "url": "https://github.com/anylogy/oracle-exadata-axi/issues"
+  },
+  "bin": {
+    "oracle-exadata-axi": "./bin/oracle-exadata-axi.js",
+    "oracle-dba-axi": "./bin/oracle-dba-axi.js",
+    "oracle-axi": "./bin/oracle-dba-axi.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "samples",
+    "SKILL.md",
+    "README.md",
+    "AXI_CATALOG_ENTRY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:live": "ORACLE_EXADATA_AXI_LIVE=1 node --test",
+    "skill:check": "node bin/oracle-exadata-axi.js skill generate --check",
+    "skill:generate": "node bin/oracle-exadata-axi.js skill generate",
+    "validate": "npm test && npm run skill:check"
+  },
+  "keywords": [
+    "oracle",
+    "exadata",
+    "rac",
+    "database",
+    "axi",
+    "cli",
+    "toon",
+    "sqlcl",
+    "sqlplus",
+    "performance-tuning",
+    "telco"
+  ],
+  "author": "haluktutuk",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
